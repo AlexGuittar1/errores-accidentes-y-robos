@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01 / 12 — Errores, accidentes y robos</title>
+  <meta name="description" content="Presentación interactiva: Errores, accidentes y robos: cómo nació la música que escuchas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link visually-hidden" href="#deck-stage">Saltar a la diapositiva actual</a>
+
+  <div class="app-shell" id="app-shell">
+    <!-- Live announcer for screen readers -->
+    <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Main 16:9 presentation viewport -->
+    <main class="stage-viewport" id="deck-stage" tabindex="-1" aria-label="Presentación: Errores, accidentes y robos">
+      <div class="slides-container" id="slides-container">
+        <!-- Slides are rendered dynamically from slides-data.js -->
+      </div>
+    </main>
+
+    <!-- Minimal editorial control bar -->
+    <footer class="deck-chrome" aria-label="Controles de navegación">
+      <div class="progress-rail" aria-hidden="true">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <nav class="chrome-bar" aria-label="Navegación de diapositivas">
+        <div class="chrome-group chrome-group--left">
+          <button type="button" class="ctrl-btn" id="btn-prev" aria-label="Diapositiva anterior (Flecha izquierda)">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="ctrl-label">Anterior</span>
+          </button>
+
+          <button type="button" class="ctrl-btn" id="btn-next" aria-label="Diapositiva siguiente (Flecha derecha)">
+            <span class="ctrl-label">Siguiente</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="chrome-group chrome-group--center">
+          <span class="slide-counter" id="slide-counter" aria-label="Progreso de diapositiva">01 / 12</span>
+          <span class="chrome-divider" aria-hidden="true"></span>
+          <button type="button" class="step-pill" id="btn-step" hidden aria-label="Revelar siguiente paso (Barra espaciadora)">
+            <span class="step-dot" aria-hidden="true"></span>
+            <span class="step-pill-prefix">Espacio · </span><span id="step-pill-label">Revelar</span>
+          </button>
+        </div>
+
+        <div class="chrome-group chrome-group--right">
+          <div class="kbd-hints" aria-hidden="true">
+            <kbd>←</kbd><kbd>→</kbd>
+            <span class="kbd-sep">·</span>
+            <kbd>Espacio</kbd>
+            <span class="kbd-sep">·</span>
+            <kbd>F</kbd>
+          </div>
+          <button type="button" class="ctrl-btn ctrl-btn--icon" id="btn-fullscreen" aria-label="Alternar pantalla completa (Tecla F)" aria-pressed="false">
+            <svg class="icon icon--enter-fs" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="icon icon--exit-fs" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="ctrl-label">Pantalla completa</span>
+          </button>
+        </div>
+      </nav>
+    </footer>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

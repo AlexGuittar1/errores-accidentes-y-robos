@@ -1,0 +1,11 @@
+# Ignore everything in this folder by default (keeps personal PDFs/DOCX/PPTX and speaker notes out of Git)
+*
+
+# Allow only the static web presentation files for GitHub Pages
+!.gitignore
+!.nojekyll
+!README.md
+!index.html
+!styles.css
+!app.js
+!slides-data.js
